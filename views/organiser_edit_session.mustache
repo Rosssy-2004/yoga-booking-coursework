@@ -1,0 +1,62 @@
+﻿{{> head}}
+{{> header}}
+
+<section class="hero">
+  <p class="eyebrow">Session update</p>
+  <h1>Edit Session</h1>
+  <p class="lead">Course: <strong>{{course.title}}</strong></p>
+</section>
+
+{{#error}}
+  <p class="alert error" role="alert">{{error}}</p>
+{{/error}}
+
+<section class="panel form-card">
+  <form class="form-grid" action="/organiser/courses/{{course.id}}/sessions/{{session.id}}/edit" method="post">
+    <div class="field">
+      <label for="startDateTime">Start date and time</label>
+      <input
+        type="datetime-local"
+        id="startDateTime"
+        name="startDateTime"
+        value="{{session.startDateTime}}"
+        required
+      >
+    </div>
+
+    <div class="field">
+      <label for="endDateTime">End date and time</label>
+      <input
+        type="datetime-local"
+        id="endDateTime"
+        name="endDateTime"
+        value="{{session.endDateTime}}"
+        required
+      >
+    </div>
+
+    <div class="field">
+      <label for="capacity">Capacity</label>
+      <input
+        type="number"
+        id="capacity"
+        name="capacity"
+        min="1"
+        value="{{session.capacity}}"
+        required
+      >
+    </div>
+
+    <p class="muted">Currently booked: {{session.bookedCount}}</p>
+
+    <div class="actions">
+      <button class="btn primary" type="submit">Save changes</button>
+    </div>
+  </form>
+</section>
+
+<p>
+  <a class="btn" href="/organiser/courses/{{course.id}}/sessions">Back to session management</a>
+</p>
+
+{{> footer}}

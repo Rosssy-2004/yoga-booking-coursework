@@ -1,0 +1,5 @@
+{"name":"Ava","email":"ava@yoga.local","role":"instructor","_id":"ApjzhAPIxRyVYwdk"}
+{"name":"Jeff","email":"jeff@test.com","passwordHash":"fa4e3f0f42d7f685765bded296035a74:64a280f00bbdcc3235a34caa58e1becfd37606f9ff0f041523d07fba9a3df11360080ac3eccdd34bf858cd42a0bbe866850c6652df4e63401735dc3fc776c6f5","role":"organiser","_id":"anYTRGMH239ixCIL"}
+{"name":"Ben","email":"ben@yoga.local","role":"instructor","_id":"fmunDgwAoz3nkXZg"}
+{"name":"Fiona","email":"fiona@student.local","role":"student","_id":"sUeRWFu1HiTxzHV6"}
+{"$$indexCreated":{"fieldName":"email","unique":true,"sparse":false}}

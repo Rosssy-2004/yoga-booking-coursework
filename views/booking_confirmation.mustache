@@ -1,0 +1,28 @@
+﻿{{> head}}
+{{> header}}
+
+<section class="message-card stack">
+  <p class="eyebrow">Booking confirmed</p>
+  <h1 class="page-title">Booking Confirmation</h1>
+  <p class="lead">Your booking has been created successfully.</p>
+
+  <dl class="kv">
+    <dt>ID</dt>
+    <dd>{{booking.id}}</dd>
+
+    <dt>Type</dt>
+    <dd>{{booking.type}}</dd>
+
+    <dt>Status</dt>
+    <dd>{{booking.status}}</dd>
+
+    <dt>Created</dt>
+    <dd>{{booking.createdAt}}</dd>
+  </dl>
+
+  <p>
+    <a class="btn primary" href="/courses">Back to courses</a>
+  </p>
+</section>
+
+{{> footer}}

@@ -1,0 +1,47 @@
+﻿{{> head}}
+{{> header}}
+
+<section class="hero">
+  <p class="eyebrow">Attendance overview</p>
+  <h1>Course Participants</h1>
+  <p class="lead">Course: <strong>{{course.title}}</strong></p>
+</section>
+
+<section class="panel">
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Booking Type</th>
+          <th>Status</th>
+          <th>Booked At</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#participants}}
+        <tr>
+          <td>{{name}}</td>
+          <td>{{email}}</td>
+          <td>{{type}}</td>
+          <td>{{status}}</td>
+          <td>{{createdAt}}</td>
+        </tr>
+        {{/participants}}
+
+        {{^participants}}
+        <tr>
+          <td colspan="5">No participants found for this course.</td>
+        </tr>
+        {{/participants}}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<p>
+  <a class="btn" href="/organiser">Back to dashboard</a>
+</p>
+
+{{> footer}}

@@ -1,0 +1,84 @@
+﻿{{> head}}
+{{> header}}
+
+<section class="hero">
+  <p class="eyebrow">Admin tools</p>
+  <h1>Manage Users</h1>
+  <p class="lead">Add organiser accounts and review all registered users.</p>
+</section>
+
+{{#error}}
+  <p class="alert error" role="alert">{{error}}</p>
+{{/error}}
+
+<section class="panel">
+  <h2>Add Organiser</h2>
+
+  <form action="/organiser/users/organisers/new" method="post">
+    <div class="field">
+      <label for="name">Name</label>
+      <input type="text" id="name" name="name" value="{{form.name}}" required>
+    </div>
+
+    <div class="field">
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" value="{{form.email}}" required>
+    </div>
+
+    <div class="field">
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" required>
+    </div>
+
+    <button class="btn primary" type="submit">Create organiser</button>
+  </form>
+</section>
+
+<section class="panel">
+  <h2>Existing Users</h2>
+
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Role</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#users}}
+        <tr>
+          <td>{{name}}</td>
+          <td>{{email}}</td>
+          <td>{{role}}</td>
+          <td>
+            {{#isCurrentUser}}
+              <span>Current account</span>
+            {{/isCurrentUser}}
+
+            {{^isCurrentUser}}
+              <form action="/organiser/users/{{id}}/delete" method="post">
+                <button class="btn danger" type="submit">Delete</button>
+              </form>
+            {{/isCurrentUser}}
+          </td>
+        </tr>
+        {{/users}}
+
+        {{^users}}
+        <tr>
+          <td colspan="4">No users found.</td>
+        </tr>
+        {{/users}}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<p>
+  <a class="btn" href="/organiser">Back to dashboard</a>
+</p>
+
+{{> footer}}

@@ -1,0 +1,52 @@
+﻿{{> head}}
+{{> header}}
+
+<div class="auth-shell">
+  <section class="auth-card">
+    <div>
+      <p class="eyebrow">Welcome back</p>
+      <h1 class="page-title">Login</h1>
+      <p class="lead">Sign in to manage your bookings and access course details.</p>
+    </div>
+
+    {{#error}}
+      <p class="alert error" role="alert">{{error}}</p>
+    {{/error}}
+
+    <form class="stack" action="/auth/login" method="post">
+      <div class="field">
+        <label for="email">Email</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          value="{{form.email}}"
+          required
+        />
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          required
+        />
+      </div>
+
+      <button class="btn primary" type="submit">Login</button>
+    </form>
+
+    <p class="muted">
+      Need an account?
+      <a href="/auth/register">Register here</a>
+    </p>
+
+    <p>
+      <a class="btn" href="/">Back to home</a>
+    </p>
+  </section>
+</div>
+
+{{> footer}}

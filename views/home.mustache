@@ -1,0 +1,42 @@
+﻿{{> head}}
+{{> header}}
+
+<section class="hero">
+  <p class="eyebrow">Yoga for every level</p>
+  <h1>Upcoming Courses</h1>
+  <p class="lead">Explore calm, focused sessions designed for beginners, regular practitioners, and weekend learners.</p>
+</section>
+
+<section class="cards">
+  {{#courses}}
+  <article class="card stack">
+    <div class="meta-row">
+      <span class="meta-chip">Level: {{level}}</span>
+      <span class="meta-chip">Type: {{type}}</span>
+      {{#allowDropIn}}<span class="meta-chip">Drop-in OK</span>{{/allowDropIn}}
+    </div>
+
+    <h2>
+      <a href="/courses/{{id}}">{{title}}</a>
+    </h2>
+
+    <p>{{description}}</p>
+    <p class="muted">Location: {{location}}</p>
+    <p class="muted">Price: &pound;{{price}}</p>
+    <p class="muted">Dates: {{startDate}} to {{endDate}}</p>
+    <p class="muted">Next session: {{nextSession}} | Sessions: {{sessionsCount}}</p>
+
+    <p>
+      <a class="card-link" href="/courses/{{id}}">View and book</a>
+    </p>
+  </article>
+  {{/courses}}
+
+  {{^courses}}
+  <div class="empty-state">
+    <p>No courses available yet.</p>
+  </div>
+  {{/courses}}
+</section>
+
+{{> footer}}

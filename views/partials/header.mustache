@@ -1,0 +1,38 @@
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <span class="brand-mark">Y</span>
+      <span>Yoga Studio</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Primary">
+      <a class="nav-link" href="/">Home</a>
+      <a class="nav-link" href="/courses">Courses</a>
+      <a class="nav-link" href="/about">About</a>
+
+      {{^user}}
+        <a class="nav-link" href="/auth/login">Login</a>
+        <a class="nav-link" href="/auth/register">Register</a>
+      {{/user}}
+
+      {{#user}}
+        <form action="/auth/logout" method="post">
+          <button type="submit">Logout</button>
+        </form>
+      {{/user}}
+
+      {{#user}}
+      {{#isOrganiser}}
+      <a class="nav-link" href="/organiser">Dashboard</a>
+      {{/isOrganiser}}
+      {{/user}}
+    </nav>
+
+    {{#user}}
+    <div class="user">
+      Signed in as <strong>{{name}}</strong>
+    </div>
+    {{/user}}
+  </div>
+</header>
+<main class="page wrap">

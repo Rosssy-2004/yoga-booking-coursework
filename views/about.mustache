@@ -1,0 +1,35 @@
+﻿{{> head}}
+{{> header}}
+
+<section class="hero">
+  <p class="eyebrow">About the studio</p>
+  <h1>{{studio.name}}</h1>
+  <p class="lead">{{studio.description}}</p>
+</section>
+
+<section class="split">
+  <section class="panel stack">
+    <h2>Our Location</h2>
+    <p>{{studio.location}}</p>
+  </section>
+
+  <section class="panel stack">
+    <h2>Contact</h2>
+    <p>Email: {{studio.contactEmail}}</p>
+  </section>
+</section>
+
+<section class="panel stack">
+  <h2>Classes</h2>
+  <p>We offer:</p>
+  <ul>
+    <li>Beginner workshops</li>
+    <li>Intermediate and advanced weekly courses</li>
+    <li>Drop-in sessions where available</li>
+  </ul>
+  <p>
+    <a class="btn primary" href="/courses">View all courses</a>
+  </p>
+</section>
+
+{{> footer}}

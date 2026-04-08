@@ -1,0 +1,78 @@
+﻿{{> head}}
+{{> header}}
+
+<section class="hero">
+  <p class="eyebrow">Course setup</p>
+  <h1>Add New Course</h1>
+  <p class="lead">Create a course with clear details, dates, pricing, and booking availability.</p>
+</section>
+
+{{#error}}
+  <p class="alert error" role="alert">{{error}}</p>
+{{/error}}
+
+<section class="panel form-card">
+  <form class="form-grid" action="/organiser/courses/new" method="post">
+    <div class="field">
+      <label for="title">Title</label>
+      <input type="text" id="title" name="title" value="{{form.title}}" required>
+    </div>
+
+    <div class="field">
+      <label for="description">Description</label>
+      <textarea id="description" name="description" required>{{form.description}}</textarea>
+    </div>
+
+    <div class="field">
+      <label for="level">Level</label>
+      <select id="level" name="level" required>
+        <option value="">Select level</option>
+        <option value="beginner">Beginner</option>
+        <option value="intermediate">Intermediate</option>
+        <option value="advanced">Advanced</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="type">Type</label>
+      <select id="type" name="type" required>
+        <option value="">Select type</option>
+        <option value="WEEKLY_BLOCK">Weekly Block</option>
+        <option value="WEEKEND_WORKSHOP">Weekend Workshop</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="startDate">Start date</label>
+      <input type="date" id="startDate" name="startDate" value="{{form.startDate}}" required>
+    </div>
+
+    <div class="field">
+      <label for="endDate">End date</label>
+      <input type="date" id="endDate" name="endDate" value="{{form.endDate}}" required>
+    </div>
+
+    <div class="field checkbox">
+      <input type="checkbox" id="allowDropIn" name="allowDropIn">
+      <label for="allowDropIn">Allow drop-in booking</label>
+    </div>
+
+    <div class="field">
+      <label for="location">Location</label>
+      <input type="text" id="location" name="location" value="{{form.location}}" required>
+    </div>
+
+    <div class="field">
+      <label for="price">Price (&pound;)</label>
+      <input type="number" id="price" name="price" min="0" step="0.01" value="{{form.price}}" required>
+    </div>
+
+    <div class="actions">
+      <button class="btn primary" type="submit">Create course</button>
+    </div>
+  </form>
+</section>
+
+<p><a class="btn" href="/organiser">Back to dashboard</a></p>
+
+{{> footer}}

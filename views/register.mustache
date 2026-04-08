@@ -1,0 +1,63 @@
+﻿{{> head}}
+{{> header}}
+
+<div class="auth-shell">
+  <section class="auth-card">
+    <div>
+      <p class="eyebrow">Create your account</p>
+      <h1 class="page-title">Register</h1>
+      <p class="lead">Join the studio to book courses, manage sessions, and track your activity.</p>
+    </div>
+
+    {{#error}}
+      <p class="alert error" role="alert">{{error}}</p>
+    {{/error}}
+
+    <form class="stack" action="/auth/register" method="post">
+      <div class="field">
+        <label for="name">Name</label>
+        <input
+          type="text"
+          id="name"
+          name="name"
+          value="{{form.name}}"
+          required
+        />
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          value="{{form.email}}"
+          required
+        />
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          required
+        />
+      </div>
+
+      <button class="btn primary" type="submit">Create account</button>
+    </form>
+
+    <p class="muted">
+      Already have an account?
+      <a href="/auth/login">Login here</a>
+    </p>
+
+    <p>
+      <a class="btn" href="/">Back to home</a>
+    </p>
+  </section>
+</div>
+
+{{> footer}}

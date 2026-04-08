@@ -1,0 +1,72 @@
+﻿{{> head}}
+{{> header}}
+
+<section class="hero">
+  <p class="eyebrow">Browse the studio schedule</p>
+  <h1>All Courses</h1>
+  <p class="lead">Filter by level or search by title to find the course that fits your pace.</p>
+</section>
+
+<section class="panel filters">
+  <form class="filter-form" action="/courses" method="get">
+    <div class="field">
+      <label for="level">Level</label>
+      <select name="level" id="level">
+        <option value="">Any</option>
+        <option value="beginner">Beginner</option>
+        <option value="intermediate">Intermediate</option>
+        <option value="advanced">Advanced</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="q">Search</label>
+      <input
+        type="search"
+        id="q"
+        name="q"
+        value="{{filters.q}}"
+        placeholder="Title or description"
+      />
+    </div>
+
+    <div class="actions">
+      <button class="btn primary" type="submit">Apply</button>
+      <a class="btn" href="/courses">Reset</a>
+    </div>
+  </form>
+</section>
+
+<section class="cards">
+  {{#courses}}
+  <article class="card stack">
+    <div class="meta-row">
+      <span class="meta-chip">Level: {{level}}</span>
+      <span class="meta-chip">Type: {{type}}</span>
+      {{#allowDropIn}}<span class="meta-chip">Drop-in OK</span>{{/allowDropIn}}
+    </div>
+
+    <h2>
+      <a href="/courses/{{id}}">{{title}}</a>
+    </h2>
+
+    <p>{{description}}</p>
+    <p class="muted">Location: {{location}}</p>
+    <p class="muted">Price: &pound;{{price}}</p>
+    <p class="muted">Dates: {{startDate}} to {{endDate}}</p>
+    <p class="muted">Next session: {{nextSession}} | Sessions: {{sessionsCount}}</p>
+
+    <p>
+      <a class="card-link" href="/courses/{{id}}">View and book</a>
+    </p>
+  </article>
+  {{/courses}}
+
+  {{^courses}}
+  <div class="empty-state">
+    <p>No courses match your filters.</p>
+  </div>
+  {{/courses}}
+</section>
+
+{{> footer}}

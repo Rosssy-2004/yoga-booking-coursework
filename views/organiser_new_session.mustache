@@ -1,0 +1,58 @@
+﻿{{> head}}
+{{> header}}
+
+<section class="hero">
+  <p class="eyebrow">Session setup</p>
+  <h1>Add Session</h1>
+  <p class="lead">Course: <strong>{{course.title}}</strong></p>
+</section>
+
+{{#error}}
+  <p class="alert error" role="alert">{{error}}</p>
+{{/error}}
+
+<section class="panel form-card">
+  <form class="form-grid" action="/organiser/courses/{{course.id}}/sessions/new" method="post">
+    <div class="field">
+      <label for="startDateTime">Start date and time</label>
+      <input
+        type="datetime-local"
+        id="startDateTime"
+        name="startDateTime"
+        value="{{form.startDateTime}}"
+        required
+      >
+    </div>
+
+    <div class="field">
+      <label for="endDateTime">End date and time</label>
+      <input
+        type="datetime-local"
+        id="endDateTime"
+        name="endDateTime"
+        value="{{form.endDateTime}}"
+        required
+      >
+    </div>
+
+    <div class="field">
+      <label for="capacity">Capacity</label>
+      <input
+        type="number"
+        id="capacity"
+        name="capacity"
+        min="1"
+        value="{{form.capacity}}"
+        required
+      >
+    </div>
+
+    <div class="actions">
+      <button class="btn primary" type="submit">Create session</button>
+    </div>
+  </form>
+</section>
+
+<p><a class="btn" href="/organiser">Back to dashboard</a></p>
+
+{{> footer}}
