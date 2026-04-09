@@ -14,6 +14,19 @@ import { attachUserFromToken } from "./middlewares/authMiddleware.js";
 import organiserRoutes from "./routes/organiser.js";
 import { initDb } from "./models/_db.js";
 
+import { coursesDb } from "./models/_db.js";
+
+async function ensureSeeded() {
+  const count = await coursesDb.count({});
+  if (count === 0) {
+    console.log("Seeding database...");
+    await import("./seed/seed.js");
+  }
+}
+
+
+
+
 dotenv.config();
 
 const __filename = fileURLToPath(import.meta.url);
@@ -69,6 +82,7 @@ app.use(server_error);
 // Start server outside tests
 if (process.env.NODE_ENV !== "test") {
   await initDb();
+  await ensureSeeded();
   const PORT = process.env.PORT || 3000;
   app.listen(PORT, () => {
     console.log(`Yoga booking running on http://localhost:${PORT}`);
